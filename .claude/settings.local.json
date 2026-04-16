@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python main.py programa_fuente.ps --entradas \"Juan,10,5,Hola desde teclado,2\")",
+      "Bash(findstr /N \"esPositivo\\\\|Sentencia\\\\|Fin del\")",
+      "Bash(python -c \"import sys; lines=sys.stdin.readlines\\(\\); [print\\(l,end=''\\) for l in lines if 'esPositivo' in l or 'Fin del' in l or 'EJECUCION' in l or 'exitosa' in l]\")",
+      "Bash(python main.py programa_errores.ps)",
+      "Bash(python -c \"import sys; [print\\(l,end=''\\) for l in sys.stdin if any\\(k in l for k in ['Error','Aviso','FASE','exitosa','errores en total','Sin error']\\)]\")",
+      "Bash(python main.py programa_fuente.ps --entradas \"Juan,10,5,Hola,2\" --no-ejecutar)",
+      "Bash(python -c ':*)",
+      "Bash(javac -encoding UTF-8 -d . src/*.java)",
+      "Bash(java -Dfile.encoding=UTF-8 Main programa_fuente.ps --entradas \"Juan,10,5,Hola desde teclado,2\")",
+      "Bash(java -Dfile.encoding=UTF-8 Main programa_fuente.ps --entradas \"Juan,10,5,Hola,2\")",
+      "Bash(java -Dfile.encoding=UTF-8 Main programa_fuente.ps --no-ejecutar)",
+      "Bash(javac -encoding UTF-8 -d bin src/*.java)",
+      "Bash(java -cp bin -Dfile.encoding=UTF-8 Main programa_fuente.ps --entradas \"Juan,10,5,Hola,2\")"
+    ]
+  }
+}

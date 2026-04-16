@@ -1,0 +1,125 @@
+// ============================================================
+//  Programa de ejemplo en Lenguaje PS
+//  Universidad Politécnica de Chiapas
+//  Asignatura: Compiladores e Intérpretes
+// ============================================================
+
+programa EjemploCompleto {
+
+    // ── DECLARACIÓN DE VARIABLES ──────────────────────────────
+    entero   a;
+    entero   b;
+    entero   resultado;
+    entero   contador;
+    entero   suma;
+    entero   num;
+    entero   opcion;
+    entero   i;
+    decimal  promedio;
+    cadena   nombre;
+    cadena   mensaje;
+    booleano esPositivo;
+
+    // ── ASIGNACIÓN DE VALORES ─────────────────────────────────
+    a       = 15;
+    b       = 4;
+    nombre  = "Estudiante";
+    opcion  = 2;
+
+    // ── LECTURA DESDE TECLADO ─────────────────────────────────
+    imprimir("Ingrese su nombre: ");
+    leer(nombre);
+
+    imprimir("Ingrese el valor de A (entero): ");
+    leer(a);
+
+    imprimir("Ingrese el valor de B (entero): ");
+    leer(b);
+
+    // ── OPERACIONES MATEMÁTICAS ───────────────────────────────
+    resultado = a + b * 2;        // suma y multiplicación
+    promedio  = (a + b) / 2.0;   // división con decimal
+    suma      = a - b;            // resta
+    num       = a * b;            // multiplicación
+
+    // ── IMPRESIÓN DE RESULTADOS ───────────────────────────────
+    imprimir("=== Resultados matematicos ===");
+    imprimir("Nombre    : " + nombre);
+    imprimir("a         = " + a);
+    imprimir("b         = " + b);
+    imprimir("a + b*2   = " + resultado);
+    imprimir("promedio  = " + promedio);
+    imprimir("a - b     = " + suma);
+    imprimir("a * b     = " + num);
+
+    // ── SENTENCIA SI-SINO ─────────────────────────────────────
+    imprimir("=== Sentencia SI-SINO ===");
+    si (resultado > 20) {
+        imprimir("El resultado ES mayor que 20");
+        esPositivo = verdadero;
+    } sino {
+        imprimir("El resultado NO es mayor que 20");
+        esPositivo = falso;
+    }
+    imprimir("esPositivo = " + esPositivo);
+
+    // SI anidado
+    si (a > 0 && b > 0) {
+        imprimir("Ambos valores son positivos");
+    } sino {
+        imprimir("Al menos uno no es positivo");
+    }
+
+    // ── SENTENCIA MIENTRAS ────────────────────────────────────
+    imprimir("=== Sentencia MIENTRAS ===");
+    contador = 1;
+    mientras (contador <= 5) {
+        imprimir("Contador: " + contador);
+        contador = contador + 1;
+    }
+
+    // ── SENTENCIA HACER-MIENTRAS ──────────────────────────────
+    imprimir("=== Sentencia HACER-MIENTRAS ===");
+    num = 1;
+    hacer {
+        imprimir("Potencia de 2: " + num);
+        num = num * 2;
+    } mientras (num <= 16);
+
+    // ── SENTENCIA PARA ────────────────────────────────────────
+    imprimir("=== Sentencia PARA (suma del 1 al 10) ===");
+    suma = 0;
+    para (i = 1; i <= 10; i = i + 1) {
+        suma = suma + i;
+    }
+    imprimir("Suma 1..10 = " + suma);
+
+    // ── CADENAS DE TEXTO Y LECTURA ────────────────────────────
+    imprimir("=== Cadenas de texto ===");
+    mensaje = "Hola, " + nombre + "! Bienvenido al compilador PS.";
+    imprimir(mensaje);
+
+    imprimir("Ingrese un mensaje: ");
+    leer(mensaje);
+    imprimir("Escribiste: " + mensaje);
+
+    // ── SENTENCIA SEGUN-CASO ──────────────────────────────────
+    imprimir("=== Sentencia SEGUN-CASO ===");
+    imprimir("Ingrese una opcion del 1 al 3: ");
+    leer(opcion);
+    segun (opcion) {
+        caso 1:
+            imprimir("Seleccionaste: UNO");
+            romper;
+        caso 2:
+            imprimir("Seleccionaste: DOS");
+            romper;
+        caso 3:
+            imprimir("Seleccionaste: TRES");
+            romper;
+        pordefecto:
+            imprimir("Opcion fuera de rango (1-3)");
+    }
+
+    imprimir("=== Fin del programa ===");
+}
