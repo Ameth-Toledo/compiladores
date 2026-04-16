@@ -1,0 +1,172 @@
+================================================================================
+  GRAMÁTICA DEL LENGUAJE PS (ProgramaScript)
+  Universidad Politécnica de Chiapas - Compiladores e Intérpretes
+================================================================================
+
+NOTACIÓN: Se usa EBNF extendido
+  ?  = cero o una vez
+  *  = cero o más veces
+  +  = una o más veces
+  () = agrupación
+  |  = alternativa
+
+────────────────────────────────────────────────────────────────────────────────
+ 1. ESTRUCTURA DEL PROGRAMA
+────────────────────────────────────────────────────────────────────────────────
+
+<programa>        ::= 'programa' <ID> '{' <lista_sent> '}'
+
+<lista_sent>      ::= <sentencia>*
+
+────────────────────────────────────────────────────────────────────────────────
+ 2. SENTENCIAS
+────────────────────────────────────────────────────────────────────────────────
+
+<sentencia>       ::= <declaracion>
+                    | <asignacion>
+                    | <sent_imprimir>
+                    | <sent_leer>
+                    | <sent_si>
+                    | <sent_mientras>
+                    | <sent_hacer>
+                    | <sent_para>
+                    | <sent_segun>
+
+<declaracion>     ::= <tipo> <ID> ('=' <expresion>)? ';'
+
+<tipo>            ::= 'entero'
+                    | 'decimal'
+                    | 'cadena'
+                    | 'booleano'
+
+<asignacion>      ::= <ID> '=' <expresion> ';'
+
+<sent_imprimir>   ::= 'imprimir' '(' <expresion> ')' ';'
+
+<sent_leer>       ::= 'leer' '(' <ID> ')' ';'
+
+────────────────────────────────────────────────────────────────────────────────
+ 3. SENTENCIAS DE CONTROL
+────────────────────────────────────────────────────────────────────────────────
+
+<sent_si>         ::= 'si' '(' <expresion> ')' '{' <lista_sent> '}'
+                      ('sino' '{' <lista_sent> '}')?
+
+<sent_mientras>   ::= 'mientras' '(' <expresion> ')' '{' <lista_sent> '}'
+
+<sent_hacer>      ::= 'hacer' '{' <lista_sent> '}'
+                      'mientras' '(' <expresion> ')' ';'
+
+<sent_para>       ::= 'para' '(' <inicio_para> ';' <expresion> ';'
+                       <actualizacion_para> ')' '{' <lista_sent> '}'
+
+<inicio_para>     ::= (<tipo>? <ID>) '=' <expresion>
+
+<actualizacion_para> ::= <ID> '=' <expresion>
+
+<sent_segun>      ::= 'segun' '(' <expresion> ')' '{'
+                        <caso>*
+                        <pordefecto>?
+                      '}'
+
+<caso>            ::= 'caso' <literal> ':' <lista_sent> 'romper' ';'
+
+<pordefecto>      ::= 'pordefecto' ':' <lista_sent>
+
+────────────────────────────────────────────────────────────────────────────────
+ 4. EXPRESIONES (en orden de precedencia, menor a mayor)
+────────────────────────────────────────────────────────────────────────────────
+
+<expresion>       ::= <expr_o>
+
+<expr_o>          ::= <expr_y> ('||' <expr_y>)*
+
+<expr_y>          ::= <expr_igualdad> ('&&' <expr_igualdad>)*
+
+<expr_igualdad>   ::= <expr_relacional> (('==' | '!=') <expr_relacional>)*
+
+<expr_relacional> ::= <expr_aditiva> (('<' | '>' | '<=' | '>=') <expr_aditiva>)*
+
+<expr_aditiva>    ::= <expr_mult> (('+' | '-') <expr_mult>)*
+
+<expr_mult>       ::= <expr_unaria> (('*' | '/' | '%') <expr_unaria>)*
+
+<expr_unaria>     ::= ('!' | '-') <expr_unaria>
+                    | <primaria>
+
+<primaria>        ::= <NUM_ENTERO>
+                    | <NUM_DECIMAL>
+                    | <CADENA_LIT>
+                    | 'verdadero'
+                    | 'falso'
+                    | <ID>
+                    | '(' <expresion> ')'
+
+<literal>         ::= <NUM_ENTERO> | <NUM_DECIMAL> | <CADENA_LIT>
+
+────────────────────────────────────────────────────────────────────────────────
+ 5. TOKENS (ANÁLISIS LÉXICO)
+────────────────────────────────────────────────────────────────────────────────
+
+PALABRAS RESERVADAS:
+  entero      decimal     cadena      booleano
+  si          sino        mientras    hacer
+  para        segun       caso        romper
+  pordefecto  imprimir    leer        programa
+  verdadero   falso
+
+OPERADORES ARITMÉTICOS:   +  -  *  /  %
+OPERADORES RELACIONALES:  ==  !=  <  >  <=  >=
+OPERADORES LÓGICOS:       &&  ||  !
+OPERADOR DE ASIGNACIÓN:   =
+DELIMITADORES:            (  )  {  }  ;  ,  :
+
+IDENTIFICADORES:
+  <ID>         ::= [a-zA-Z_][a-zA-Z0-9_]*
+
+LITERALES NUMÉRICOS:
+  <NUM_ENTERO> ::= [0-9]+
+  <NUM_DECIMAL>::= [0-9]+ '.' [0-9]+
+
+LITERAL DE CADENA:
+  <CADENA_LIT> ::= '"' ([^"\n\\] | '\\' .)* '"'
+
+COMENTARIOS:
+  Línea  : // texto hasta fin de línea
+  Bloque : /* texto */
+
+────────────────────────────────────────────────────────────────────────────────
+ 6. REGLAS DE TIPOS (SEMÁNTICA)
+────────────────────────────────────────────────────────────────────────────────
+
+COMPATIBILIDAD EN ASIGNACIÓN:
+  entero   = entero                → OK
+  decimal  = decimal               → OK
+  decimal  = entero                → OK (conversión implícita)
+  entero   = decimal               → ERROR (pérdida de precisión)
+  cadena   = cadena                → OK
+  booleano = booleano              → OK
+
+TIPOS EN OPERACIONES ARITMÉTICAS:
+  entero  op entero   → entero
+  decimal op decimal  → decimal
+  entero  op decimal  → decimal  (conversión implícita)
+  cadena  +  cadena   → cadena   (concatenación)
+  cadena  +  entero   → cadena   (conversión a cadena)
+  cadena  +  decimal  → cadena   (conversión a cadena)
+
+TIPOS EN OPERACIONES RELACIONALES:
+  entero  rel entero  → booleano
+  decimal rel decimal → booleano
+  entero  rel decimal → booleano
+  cadena  rel cadena  → booleano (comparación lexicográfica)
+
+TIPOS EN OPERACIONES LÓGICAS:
+  booleano && booleano → booleano
+  booleano || booleano → booleano
+  !booleano            → booleano
+
+CONDICIONES EN SENTENCIAS DE CONTROL:
+  La expresión de condición debe ser de tipo booleano.
+
+================================================================================
